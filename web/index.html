@@ -7,6 +7,10 @@
 <meta name="claude:search" content="Home page and small portfolio for giope.re, in Italian. A night map of street lamps opens the page, followed by a grid of eight public websites, each with a screenshot, a short description and a link.">
 <meta name="description" content="Mappe e strumenti per OpenStreetMap, e altri progetti di giopera.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1d1b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f7ef6a'/%3E%3C/svg%3E">
+<script>
+// Tema scelto con il pulsante, condiviso da tutti i siti *.giope.re. Senza cookie vale quello del sistema.
+{ const t = document.cookie.match(/(?:^|; )giope_theme=(light|dark)/)?.[1]; if (t) document.documentElement.dataset.theme = t; }
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f1d1b);--ink:light-dark(#1f1d1b,#f4f2ee);--soft:light-dark(#5a5651,#b9b4ac);--line:light-dark(#dcd9d4,#3d3a36)}
 :root[data-theme=light]{color-scheme:light}
@@ -15,9 +19,13 @@ body{--g:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw))}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
-header{display:grid;align-content:end;min-height:min(56vh,480px);padding:32px var(--g);color:#fff;background:linear-gradient(transparent 30%,rgb(20 18 16/.88)),#1f1d1b url(img/hero.webp) center/cover}
+header{position:relative;display:grid;align-content:end;min-height:min(56vh,480px);padding:32px var(--g);color:#fff;background:linear-gradient(transparent 30%,rgb(20 18 16/.88)),#1f1d1b url(img/hero.webp?v=2) center/cover}
 h1{margin:0;font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.02em}
 header p{margin:10px 0 0;font-size:18px;max-width:34em}
+#theme{position:absolute;top:16px;right:var(--g);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(20 18 16/.72);color:#fff;cursor:pointer}
+#theme:hover{background:#141210}
+#theme:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
+#theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{padding:48px var(--g) 56px}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:40px 28px}
 @media(min-width:600px){ul{grid-template-columns:repeat(2,1fr)}}
@@ -37,28 +45,29 @@ footer p{margin:0}
 <header>
   <h1>giope.re</h1>
   <p>Mappe e strumenti per OpenStreetMap, e altri progetti di giopera.</p>
+  <button id="theme" type="button" hidden></button>
 </header>
 <main>
 <ul>
-  <li><a href="https://charging.giope.re"><img src="img/charging.webp" width="1200" height="750" alt="Mappa di Milano con i punti di ricarica raggruppati">
+  <li><a href="https://charging.giope.re"><img src="img/charging.webp?v=2" width="1200" height="750" alt="Mappa di Milano con i punti di ricarica raggruppati">
     <h2>CSCS: punti di ricarica</h2>
     <p>Confronta le stazioni di ricarica della Piattaforma Unica Nazionale con quelle presenti su OpenStreetMap.</p>
     <span>charging.giope.re</span></a></li>
-  <li><a href="https://fuel.giope.re"><img src="img/fuel.webp" width="1200" height="750" alt="Mappa di Genova con i distributori di carburante">
+  <li><a href="https://fuel.giope.re"><img src="img/fuel.webp?v=2" width="1200" height="750" alt="Mappa di Genova con i distributori di carburante">
     <h2>FSCS: distributori</h2>
     <p>Confronta i distributori di carburante del MIMIT con OpenStreetMap e mostra i prezzi di ogni impianto.</p>
     <span>fuel.giope.re</span></a></li>
-  <li><a href="https://lights.giope.re"><img src="img/lights.webp" width="1200" height="750" loading="lazy" alt="Mappa notturna di Bologna con i lampioni accesi">
+  <li><a href="https://lights.giope.re"><img src="img/lights.webp?v=2" width="1200" height="750" loading="lazy" alt="Mappa notturna di Bologna con i lampioni accesi">
     <h2>Lampioni</h2>
-    <p>I lampioni di OpenStreetMap su una mappa notturna, con operatore, numero e tipo di luce.</p>
+    <p>I lampioni e le strade illuminate di OpenStreetMap su una mappa notturna, con il colore della luce.</p>
     <span>lights.giope.re</span></a></li>
-  <li><a href="https://parking.giope.re"><img src="img/parking.webp" width="1200" height="750" loading="lazy" alt="Mappa di Bassano del Grappa con i parcheggi">
+  <li><a href="https://parking.giope.re"><img src="img/parking.webp?v=2" width="1200" height="750" loading="lazy" alt="Mappa di Bassano del Grappa con i parcheggi">
     <h2>Parcheggi</h2>
-    <p>I parcheggi di OpenStreetMap e la loro capienza, divisa per tipo di posto: disabili, ricarica, famiglie e altri.</p>
+    <p>I parcheggi per auto, biciclette, moto e monopattini di OpenStreetMap, con la capienza e i posti riservati.</p>
     <span>parking.giope.re</span></a></li>
-  <li><a href="https://signs.giope.re"><img src="img/signs.webp" width="1200" height="750" loading="lazy" alt="Mappa del centro di Milano con i cartelli stradali">
+  <li><a href="https://signs.giope.re"><img src="img/signs.webp?v=2" width="1200" height="750" loading="lazy" alt="Mappa di Bassano del Grappa con i segnali stradali">
     <h2>Segnaletica stradale</h2>
-    <p>I cartelli stradali italiani mappati su OpenStreetMap, disegnati sulla mappa con il loro simbolo.</p>
+    <p>I segnali stradali italiani presenti su OpenStreetMap, disegnati con la loro figura e la loro direzione.</p>
     <span>signs.giope.re</span></a></li>
   <li><a href="https://name.giope.re"><img src="img/name.webp" width="1200" height="750" loading="lazy" alt="Pagina con il percorso per scrivere il nome di una strada">
     <h2>Nomi delle strade</h2>
@@ -75,5 +84,33 @@ footer p{margin:0}
 </ul>
 </main>
 <footer><p>Codice su <a href="https://github.com/giopera">github.com/giopera</a>. Mappe © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a>, alcune © <a href="https://www.maptiler.com/copyright/">MapTiler</a>.</p></footer>
+<script>
+{
+  const root = document.documentElement, btn = document.getElementById("theme");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const icons = {
+    moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  };
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+  const draw = () => {
+    const label = isDark() ? "Passa al tema chiaro" : "Passa al tema scuro";
+    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${isDark() ? icons.sun : icons.moon}</svg>`;
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+  };
+  btn.addEventListener("click", () => {
+    const dark = !isDark(), follow = dark === system.matches;
+    // Se la scelta coincide con il sistema, il cookie si cancella e si torna a seguirlo.
+    if (follow) delete root.dataset.theme; else root.dataset.theme = dark ? "dark" : "light";
+    const domain = /(^|\.)giope\.re$/.test(location.hostname) ? "; Domain=giope.re" : "";
+    document.cookie = `giope_theme=${dark ? "dark" : "light"}; Path=/; Max-Age=${follow ? 0 : 31536000}; SameSite=Lax; Secure${domain}`;
+    draw();
+  });
+  system.addEventListener("change", draw);
+  draw();
+  btn.hidden = false;
+}
+</script>
 </body>
 </html>
