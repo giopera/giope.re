@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>giope.re</title>
+<meta name="claude:search" content="Home page and small portfolio for giope.re, in Italian. A night map of street lamps opens the page, followed by a grid of eight public websites, each with a screenshot, a short description and a link.">
+<meta name="description" content="Mappe e strumenti per OpenStreetMap, e altri progetti di giopera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1d1b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f7ef6a'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1d1b);--ink:light-dark(#1f1d1b,#f4f2ee);--soft:light-dark(#5a5651,#b9b4ac);--line:light-dark(#dcd9d4,#3d3a36)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body{--g:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+header{display:grid;align-content:end;min-height:min(56vh,480px);padding:32px var(--g);color:#fff;background:linear-gradient(transparent 30%,rgb(20 18 16/.88)),#1f1d1b url(img/hero.webp) center/cover}
+h1{margin:0;font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.02em}
+header p{margin:10px 0 0;font-size:18px;max-width:34em}
+main{padding:48px var(--g) 56px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:40px 28px}
+@media(min-width:600px){ul{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){ul{grid-template-columns:repeat(4,1fr)}}
+main a{display:block;text-decoration:none}
+main img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px}
+h2{margin:14px 0 0;font-size:20px;line-height:1.25}
+main a:hover h2{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #2f7de1;outline-offset:4px;border-radius:8px}
+li p{margin:6px 0 0;color:var(--soft)}
+li span{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:24px var(--g);font-size:14px;color:var(--soft)}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>giope.re</h1>
+  <p>Mappe e strumenti per OpenStreetMap, e altri progetti di giopera.</p>
+</header>
+<main>
+<ul>
+  <li><a href="https://charging.giope.re"><img src="img/charging.webp" width="1200" height="750" alt="Mappa di Milano con i punti di ricarica raggruppati">
+    <h2>CSCS: punti di ricarica</h2>
+    <p>Confronta le stazioni di ricarica della Piattaforma Unica Nazionale con quelle presenti su OpenStreetMap.</p>
+    <span>charging.giope.re</span></a></li>
+  <li><a href="https://fuel.giope.re"><img src="img/fuel.webp" width="1200" height="750" alt="Mappa di Genova con i distributori di carburante">
+    <h2>FSCS: distributori</h2>
+    <p>Confronta i distributori di carburante del MIMIT con OpenStreetMap e mostra i prezzi di ogni impianto.</p>
+    <span>fuel.giope.re</span></a></li>
+  <li><a href="https://lights.giope.re"><img src="img/lights.webp" width="1200" height="750" loading="lazy" alt="Mappa notturna di Bologna con i lampioni accesi">
+    <h2>Lampioni</h2>
+    <p>I lampioni di OpenStreetMap su una mappa notturna, con operatore, numero e tipo di luce.</p>
+    <span>lights.giope.re</span></a></li>
+  <li><a href="https://parking.giope.re"><img src="img/parking.webp" width="1200" height="750" loading="lazy" alt="Mappa di Bassano del Grappa con i parcheggi">
+    <h2>Parcheggi</h2>
+    <p>I parcheggi di OpenStreetMap e la loro capienza, divisa per tipo di posto: disabili, ricarica, famiglie e altri.</p>
+    <span>parking.giope.re</span></a></li>
+  <li><a href="https://signs.giope.re"><img src="img/signs.webp" width="1200" height="750" loading="lazy" alt="Mappa del centro di Milano con i cartelli stradali">
+    <h2>Segnaletica stradale</h2>
+    <p>I cartelli stradali italiani mappati su OpenStreetMap, disegnati sulla mappa con il loro simbolo.</p>
+    <span>signs.giope.re</span></a></li>
+  <li><a href="https://name.giope.re"><img src="img/name.webp" width="1200" height="750" loading="lazy" alt="Pagina con il percorso per scrivere il nome di una strada">
+    <h2>Nomi delle strade</h2>
+    <p>Un percorso a domande e un controllo per scrivere bene il nome di una strada su OpenStreetMap.</p>
+    <span>name.giope.re</span></a></li>
+  <li><a href="https://segnali.giope.re"><img src="img/segnali.webp" width="1200" height="750" loading="lazy" alt="Generatore con i simboli delle luci dei segnali ferroviari">
+    <h2>Segnali ferroviari</h2>
+    <p>Genera gli stati possibili di un segnale ferroviario a partire dalle sue luci, da una a tre.</p>
+    <span>segnali.giope.re</span></a></li>
+  <li><a href="https://repo.giope.re"><img src="img/repo.webp" width="1200" height="750" loading="lazy" alt="Pagina del repository F-Droid con il codice QR">
+    <h2>baresip+ M3</h2>
+    <p>Repository F-Droid con versioni non ufficiali dell'app baresip+ in stile Material 3.</p>
+    <span>repo.giope.re</span></a></li>
+</ul>
+</main>
+<footer><p>Codice su <a href="https://github.com/giopera">github.com/giopera</a>. Mappe © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a>, alcune © <a href="https://www.maptiler.com/copyright/">MapTiler</a>.</p></footer>
+</body>
+</html>
